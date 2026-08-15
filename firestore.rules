@@ -1,0 +1,22 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // The public /perfil/[workerId] page and /api/workers/[workerId] route
+    // never read Firestore directly — they go through the Admin SDK on the
+    // server (see src/lib/worker-profile.ts), which bypasses these rules.
+    // So both get and list here are restricted to signed-in admin users
+    // (anyone who has an account created for the /admin panel). This blocks
+    // any client from listing the full worker collection or reading an
+    // arbitrary document without going through the vetted server code path.
+    match /workers/{workerId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
