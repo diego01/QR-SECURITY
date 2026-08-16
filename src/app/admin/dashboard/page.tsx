@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { Loader2, Pencil, Plus, QrCode, Search, Trash2 } from "lucide-react";
+import { Download, ExternalLink, Loader2, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { deleteWorker, listWorkers } from "@/lib/workers-client";
 import { getCertificationDisplayStatus } from "@/lib/certification-status";
@@ -182,13 +182,21 @@ export default function AdminDashboardPage() {
                             <Pencil className="h-4 w-4" aria-hidden="true" />
                           </Link>
                           <a
+                            href={`/api/qr/${worker.id}`}
+                            download
+                            title={t("downloadQrPng")}
+                            className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800"
+                          >
+                            <Download className="h-4 w-4" aria-hidden="true" />
+                          </a>
+                          <a
                             href={`/perfil/${worker.id}`}
                             target="_blank"
                             rel="noreferrer"
                             title={t("viewProfile")}
                             className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800"
                           >
-                            <QrCode className="h-4 w-4" aria-hidden="true" />
+                            <ExternalLink className="h-4 w-4" aria-hidden="true" />
                           </a>
                           <button
                             type="button"
