@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { createHash } from "node:crypto";
 
 // TEMPORARY diagnostic route to debug a FIREBASE_PRIVATE_KEY parsing issue
 // in production. Never returns the actual key material - only its shape
@@ -33,6 +34,10 @@ export async function GET() {
       last40Chars: raw.slice(-40),
       firstLine: lines[0]?.slice(0, 60),
       lastLine: lines[lines.length - 1]?.slice(0, 60),
+      sha256OfTrimmed: createHash("sha256").update(raw.trim()).digest("hex"),
+      sha256OfNormalized: createHash("sha256")
+        .update(raw.trim().replace(/\\n/g, "\n").replace(/\r\n/g, "\n").trim())
+        .digest("hex"),
     },
   });
 }
