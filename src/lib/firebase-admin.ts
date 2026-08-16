@@ -21,8 +21,17 @@ function getAdminApp(): App {
   const privateKey = process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n");
 
   if (!projectId || !clientEmail || !privateKey) {
+    const missing = [
+      !projectId && "FIREBASE_PROJECT_ID",
+      !clientEmail && "FIREBASE_CLIENT_EMAIL",
+      !privateKey && "FIREBASE_PRIVATE_KEY",
+    ].filter(Boolean);
+    // Reports exactly which var(s) are empty and their lengths (never the
+    // values themselves) — a generic combined message isn't enough to
+    // debug a Vercel dashboard that visually shows all three as "set".
     throw new Error(
-      "Faltan variables de entorno de Firebase Admin (FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY). Revisa .env.local.",
+      `Faltan o están vacías estas variables de entorno de Firebase Admin: ${missing.join(", ")}. ` +
+        `Longitudes actuales -> projectId:${projectId?.length ?? 0} clientEmail:${clientEmail?.length ?? 0} privateKey:${privateKey?.length ?? 0}.`,
     );
   }
 
