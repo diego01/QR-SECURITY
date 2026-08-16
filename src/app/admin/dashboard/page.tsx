@@ -21,6 +21,7 @@ function worstCertStatus(worker: Worker): "vigente" | "vence_pronto" | "vencida"
 
 export default function AdminDashboardPage() {
   const t = useTranslations("admin");
+  const tc = useTranslations("common");
   const [workers, setWorkers] = useState<Worker[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -175,7 +176,7 @@ export default function AdminDashboardPage() {
                         <div className="flex items-center justify-end gap-1">
                           <Link
                             href={`/admin/workers/${worker.id}`}
-                            title={t("edit")}
+                            title={tc("edit")}
                             className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800"
                           >
                             <Pencil className="h-4 w-4" aria-hidden="true" />
@@ -193,7 +194,7 @@ export default function AdminDashboardPage() {
                             type="button"
                             onClick={() => handleDelete(worker)}
                             disabled={deletingId === worker.id}
-                            title={t("delete")}
+                            title={tc("delete")}
                             className="rounded-lg p-2 text-zinc-500 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                           >
                             <Trash2 className="h-4 w-4" aria-hidden="true" />
